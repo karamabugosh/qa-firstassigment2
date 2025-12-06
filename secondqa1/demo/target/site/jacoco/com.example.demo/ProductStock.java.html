@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProductStock.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">demo</a> &gt; <a href="index.source.html" class="el_package">com.example.demo</a> &gt; <span class="el_source">ProductStock.java</span></div><h1>ProductStock.java</h1><pre class="source lang-java linenums">package com.example.demo;
+
+public class ProductStock {
+
+    private final String productId;
+    private String location;
+    private int onHand;
+    private int reserved;
+    private int reorderThreshold;
+    private int maxCapacity;
+
+    public ProductStock(String productId,
+                        String location,
+                        int initialOnHand,
+                        int reorderThreshold,
+<span class="fc" id="L16">                        int maxCapacity) {</span>
+
+<span class="fc bfc" id="L18" title="All 4 branches covered.">        if (productId == null || productId.isBlank()) {</span>
+<span class="fc" id="L19">            throw new IllegalArgumentException(&quot;productId must not be null or blank&quot;);</span>
+        }
+<span class="fc bfc" id="L21" title="All 4 branches covered.">        if (location == null || location.isBlank()) {</span>
+<span class="fc" id="L22">            throw new IllegalArgumentException(&quot;location must not be null or blank&quot;);</span>
+        }
+<span class="fc bfc" id="L24" title="All 2 branches covered.">        if (initialOnHand &lt; 0) {</span>
+<span class="fc" id="L25">            throw new IllegalArgumentException(&quot;initialOnHand must be &gt;= 0&quot;);</span>
+        }
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        if (reorderThreshold &lt; 0) {</span>
+<span class="fc" id="L28">            throw new IllegalArgumentException(&quot;reorderThreshold must be &gt;= 0&quot;);</span>
+        }
+<span class="fc bfc" id="L30" title="All 2 branches covered.">        if (maxCapacity &lt;= 0) {</span>
+<span class="fc" id="L31">            throw new IllegalArgumentException(&quot;maxCapacity must be &gt; 0&quot;);</span>
+        }
+<span class="fc bfc" id="L33" title="All 2 branches covered.">        if (initialOnHand &gt; maxCapacity) {</span>
+<span class="fc" id="L34">            throw new IllegalArgumentException(&quot;initialOnHand exceeds maxCapacity&quot;);</span>
+        }
+
+<span class="fc" id="L37">        this.productId = productId;</span>
+<span class="fc" id="L38">        this.location = location;</span>
+<span class="fc" id="L39">        this.onHand = initialOnHand;</span>
+<span class="fc" id="L40">        this.reserved = 0;</span>
+<span class="fc" id="L41">        this.reorderThreshold = reorderThreshold;</span>
+<span class="fc" id="L42">        this.maxCapacity = maxCapacity;</span>
+<span class="fc" id="L43">    }</span>
+
+<span class="fc" id="L45">    public String getProductId() { return productId; }</span>
+<span class="fc" id="L46">    public String getLocation() { return location; }</span>
+<span class="fc" id="L47">    public int getOnHand() { return onHand; }</span>
+<span class="fc" id="L48">    public int getReserved() { return reserved; }</span>
+<span class="fc" id="L49">    public int getAvailable() { return onHand - reserved; }</span>
+<span class="fc" id="L50">    public int getReorderThreshold() { return reorderThreshold; }</span>
+<span class="fc" id="L51">    public int getMaxCapacity() { return maxCapacity; }</span>
+
+    public void changeLocation(String newLocation) {
+<span class="fc bfc" id="L54" title="All 4 branches covered.">        if (newLocation == null || newLocation.isBlank()) {</span>
+<span class="fc" id="L55">            throw new IllegalArgumentException(&quot;newLocation must not be null or blank&quot;);</span>
+        }
+<span class="fc" id="L57">        this.location = newLocation;</span>
+<span class="fc" id="L58">    }</span>
+
+    public void addStock(int amount) {
+<span class="fc bfc" id="L61" title="All 2 branches covered.">        if (amount &lt;= 0) {</span>
+<span class="fc" id="L62">            throw new IllegalArgumentException(&quot;Amount to add must be positive&quot;);</span>
+        }
+<span class="fc bfc" id="L64" title="All 2 branches covered.">        if (onHand + amount &gt; maxCapacity) {</span>
+<span class="fc" id="L65">            throw new IllegalStateException(&quot;Cannot add stock beyond maxCapacity&quot;);</span>
+        }
+<span class="fc" id="L67">        onHand += amount;</span>
+<span class="fc" id="L68">    }</span>
+
+    public void removeDamaged(int amount) {
+<span class="fc bfc" id="L71" title="All 2 branches covered.">        if (amount &lt;= 0) {</span>
+<span class="fc" id="L72">            throw new IllegalArgumentException(&quot;Amount to remove must be positive&quot;);</span>
+        }
+<span class="fc bfc" id="L74" title="All 2 branches covered.">        if (amount &gt; onHand) {</span>
+<span class="fc" id="L75">            throw new IllegalStateException(&quot;Cannot remove more than on-hand quantity&quot;);</span>
+        }
+<span class="fc" id="L77">        onHand -= amount;</span>
+<span class="pc bpc" id="L78" title="1 of 2 branches missed.">        if (reserved &gt; onHand) {</span>
+<span class="nc" id="L79">            reserved = onHand;</span>
+        }
+<span class="fc" id="L81">    }</span>
+
+    public void reserve(int amount) {
+<span class="fc bfc" id="L84" title="All 2 branches covered.">        if (amount &lt;= 0) {</span>
+<span class="fc" id="L85">            throw new IllegalArgumentException(&quot;Amount to reserve must be positive&quot;);</span>
+        }
+<span class="fc bfc" id="L87" title="All 2 branches covered.">        if (amount &gt; getAvailable()) {</span>
+<span class="fc" id="L88">            throw new IllegalStateException(&quot;Insufficient available stock to reserve&quot;);</span>
+        }
+<span class="fc" id="L90">        reserved += amount;</span>
+<span class="fc" id="L91">    }</span>
+
+    public void releaseReservation(int amount) {
+<span class="fc bfc" id="L94" title="All 2 branches covered.">        if (amount &lt;= 0) {</span>
+<span class="fc" id="L95">            throw new IllegalArgumentException(&quot;Amount to release must be positive&quot;);</span>
+        }
+<span class="fc bfc" id="L97" title="All 2 branches covered.">        if (amount &gt; reserved) {</span>
+<span class="fc" id="L98">            throw new IllegalStateException(&quot;Cannot release more than reserved&quot;);</span>
+        }
+<span class="fc" id="L100">        reserved -= amount;</span>
+<span class="fc" id="L101">    }</span>
+
+    public void shipReserved(int amount) {
+<span class="fc bfc" id="L104" title="All 2 branches covered.">        if (amount &lt;= 0) {</span>
+<span class="fc" id="L105">            throw new IllegalArgumentException(&quot;Amount to ship must be positive&quot;);</span>
+        }
+<span class="fc bfc" id="L107" title="All 2 branches covered.">        if (amount &gt; reserved) {</span>
+<span class="fc" id="L108">            throw new IllegalStateException(&quot;Cannot ship more than reserved&quot;);</span>
+        }
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">        if (amount &gt; onHand) {</span>
+<span class="nc" id="L111">            throw new IllegalStateException(&quot;On-hand quantity is not enough to ship&quot;);</span>
+        }
+
+<span class="fc" id="L114">        reserved -= amount;</span>
+<span class="fc" id="L115">        onHand -= amount;</span>
+<span class="fc" id="L116">    }</span>
+
+    public boolean isReorderNeeded() {
+<span class="fc bfc" id="L119" title="All 2 branches covered.">        return getAvailable() &lt; reorderThreshold;</span>
+    }
+
+    public void updateReorderThreshold(int newThreshold) {
+<span class="fc bfc" id="L123" title="All 2 branches covered.">        if (newThreshold &lt; 0) {</span>
+<span class="fc" id="L124">            throw new IllegalArgumentException(&quot;reorderThreshold must be &gt;= 0&quot;);</span>
+        }
+<span class="fc bfc" id="L126" title="All 2 branches covered.">        if (newThreshold &gt; maxCapacity) {</span>
+<span class="fc" id="L127">            throw new IllegalArgumentException(&quot;reorderThreshold cannot exceed maxCapacity&quot;);</span>
+        }
+<span class="fc" id="L129">        this.reorderThreshold = newThreshold;</span>
+<span class="fc" id="L130">    }</span>
+
+    public void updateMaxCapacity(int newMaxCapacity) {
+<span class="fc bfc" id="L133" title="All 2 branches covered.">        if (newMaxCapacity &lt;= 0) {</span>
+<span class="fc" id="L134">            throw new IllegalArgumentException(&quot;maxCapacity must be &gt; 0&quot;);</span>
+        }
+<span class="fc bfc" id="L136" title="All 2 branches covered.">        if (newMaxCapacity &lt; onHand) {</span>
+<span class="fc" id="L137">            throw new IllegalStateException(&quot;New maxCapacity is less than current onHand&quot;);</span>
+        }
+<span class="fc" id="L139">        this.maxCapacity = newMaxCapacity;</span>
+<span class="pc bpc" id="L140" title="1 of 2 branches missed.">        if (reorderThreshold &gt; maxCapacity) {</span>
+<span class="nc" id="L141">            reorderThreshold = maxCapacity;</span>
+        }
+<span class="fc" id="L143">    }</span>
+
+    @Override
+    public String toString() {
+<span class="fc" id="L147">        return &quot;ProductStock{&quot; +</span>
+                &quot;productId='&quot; + productId + '\'' +
+                &quot;, location='&quot; + location + '\'' +
+                &quot;, onHand=&quot; + onHand +
+                &quot;, reserved=&quot; + reserved +
+<span class="fc" id="L152">                &quot;, available=&quot; + getAvailable() +</span>
+                &quot;, reorderThreshold=&quot; + reorderThreshold +
+                &quot;, maxCapacity=&quot; + maxCapacity +
+                '}';
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
